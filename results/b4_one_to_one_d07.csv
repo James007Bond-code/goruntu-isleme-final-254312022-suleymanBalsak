@@ -1,0 +1,5 @@
+method,kume,n,n0,n1,accuracy,balanced_accuracy,precision,recall,specificity,f1,coverage,tn,fp,fn,tp,karar_yok_0,karar_yok_1
+A,eslesen_tum_test_nesneleri,494,253,241,0.661943,0.663072,0.63806,0.709544,0.616601,0.671906,1,156,97,70,171,0,0
+A,ortak_izler_cikarildi,15,15,0,0.666667,,0,,0.666667,,1,10,5,0,0,0,0
+B,eslesen_tum_test_nesneleri,786,391,395,0.62341,0.62296,0.606911,0.711392,0.534527,0.655012,1,209,182,114,281,0,0
+B,ortak_izler_cikarildi,71,17,54,0.901408,0.794118,0.885246,1,0.588235,0.93913,1,10,7,0,54,0,0

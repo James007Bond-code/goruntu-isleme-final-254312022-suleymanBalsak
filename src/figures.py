@@ -90,7 +90,7 @@ def experiment_bars(met):
     return _save(fig, "f05_deneyler_ba.png")
 
 
-def confusion(met, exps=("D07", "D12", "D13", "D16"), group="test"):
+def confusion(met, exps=("D07", "D12", "D13", "D16"), group="test", name=None):
     d = met[met.group == group]
     fig, ax = plt.subplots(2, len(exps), figsize=(2.6 * len(exps), 4.8))
     for i, m in enumerate(("A", "B")):
@@ -112,7 +112,7 @@ def confusion(met, exps=("D07", "D12", "D13", "D16"), group="test"):
                 a.set_ylabel("gerçek")
             if i == 1:
                 a.set_xlabel("tahmin")
-    return _save(fig, f"f06_karisiklik_{group}.png")
+    return _save(fig, name or f"f06_karisiklik_{group}.png")
 
 
 def glcm_plot(g):

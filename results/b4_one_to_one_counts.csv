@@ -1,0 +1,13 @@
+method,sequence,split,n_tra,eslesen_iz,eslesmeyen_iz,eslesmeyen_nesne
+A,01,test,391,253,138,132
+A,01,train,1047,785,262,298
+A,01,val,384,256,128,114
+A,02,test,400,241,159,238
+A,02,train,1455,908,547,723
+A,02,val,401,236,165,215
+B,01,test,391,391,0,19
+B,01,train,1047,1038,9,9
+B,01,val,384,384,0,17
+B,02,test,400,397,3,60
+B,02,train,1455,1337,118,80
+B,02,val,401,375,26,49

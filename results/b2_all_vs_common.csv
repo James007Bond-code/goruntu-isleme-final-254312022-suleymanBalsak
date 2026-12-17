@@ -1,0 +1,9 @@
+group,method,kume,n,accuracy,balanced_accuracy,n0,n1
+val,A,tum_nesneler,815,0.717791,0.710034,,
+val,A,ortak_GT_cekirdekleri,31,0.774194,0.428571,28,3
+val,B,tum_nesneler,795,0.65283,0.650633,,
+val,B,ortak_GT_cekirdekleri,31,0.83871,0.464286,28,3
+test,A,tum_nesneler,863,0.677868,0.666755,,
+test,A,ortak_GT_cekirdekleri,7,0.285714,,0,7
+test,B,tum_nesneler,833,0.627851,0.623656,,
+test,B,ortak_GT_cekirdekleri,7,0.285714,,0,7

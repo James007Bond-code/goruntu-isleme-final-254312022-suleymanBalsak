@@ -217,7 +217,8 @@ display(seg_sum[seg_sum.sequence == "hepsi"].round(3))
 display(seg_sum[seg_sum.sequence != "hepsi"].round(3))
 t = met[met.group == "test"].pivot_table(index="experiment", columns="method", values=["balanced_accuracy", "accuracy", "f1", "coverage"])
 display(t.round(3))
-for f in (G.seg_bars(seg_sum), G.count_timeline(seg), G.experiment_bars(met), G.confusion(met)):
+for f in (G.seg_bars(seg_sum), G.count_timeline(seg), G.experiment_bars(met), G.confusion(met),
+          G.confusion(met, exps=("D06", "D07", "D12", "D14", "D15", "D16"), name="f09_karisiklik_rapor_test.png")):
     display(IPImage(f))
 """)
 code("""
@@ -240,6 +241,13 @@ b2, b2d = A.bonus_b2(split, pred_full)
 print("B2 – GT ile hem A hem B'de eşleşen çekirdeklerde D07 (2×2):"); display(b2.pivot_table(index=["group", "A_dogru"], columns="B_dogru", values="n"))
 print("B3 – kare/arka plan öznitelikleri ile D13 karşılaştırması:")
 display(met[met.experiment.isin(["B3", "D13"])].pivot_table(index=["experiment", "group"], columns="method", values="balanced_accuracy").round(3))
+# Ödev tanımına tam uyan ek bonus hesapları (kilit sonrası, kayıtlı CSV'lerden; ayar seçimi yok)
+from src import bonus_ek as BE
+bex = BE.run_all()
+print("B3 – üç girdi ayrı ayrı ve D13:"); display(bex["b3"][["girdi", "boyut", "group", "n", "balanced_accuracy"]].round(3))
+print("B2 – tüm nesneler / ortak GT çekirdekleri:"); display(bex["b2"].round(3))
+print("B4 – bire bir iz eşleşmesi:"); display(bex["b4"][0]); display(bex["b4"][1].round(1))
+display(bex["b4"][2][["method", "kume", "n", "n0", "n1", "accuracy", "balanced_accuracy"]].round(3))
 seen, sub = A.bonus_b4(split, pred_full)
 print("B4 – test izlerinin geliştirmede görülme oranı:"); display(seen)
 display(sub[["method", "alt_kume", "n", "accuracy", "balanced_accuracy"]].round(3))
