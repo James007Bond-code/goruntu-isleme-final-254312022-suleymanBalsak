@@ -271,7 +271,8 @@ def stage4_classify(cells_full, frames72, split, b3):
 def write_config(infos, lo, hi, seg_info=None):
     u = unet_config()
     cfg = {
-        "ogrenci": {"ad": "Süleyman Balsak", "numara": "254312022", "son_bes": C.SON_BES, "seed": C.SEED},
+        "grup": [{"ad": a, "numara": n} for a, n in C.GRUP],
+        "seed_kaynagi": {"ad": C.GRUP[0][0], "son_bes": C.SON_BES, "seed": C.SEED},
         "veri": {"set": "Fluo-N2DH-GOWT1", "bloklar": {"test": "000-016", "dogrulama": "022-037",
                  "gelistirme": "043-091", "tampon": "017-021, 038-042"}, "sinif": C.LABEL},
         "yontem_A": {"aciklama": "Vize grup nihai yöntemi M5 (nesne ayırma öncesi ikili maske)", **C.A_CONFIG_VIZE},

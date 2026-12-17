@@ -1,6 +1,15 @@
 # Görüntü İşleme Final Ödevi – Hücre Çekirdeği Segmentasyonu ve Sekans Sınıflandırması
 
-**Süleyman Balsak – 254312022** · Son beş hane `12022` → SEED = 14048
+**Grup** (ders hocasının izniyle):
+
+| Ad Soyad | Öğrenci no |
+|---|---|
+| Süleyman Balsak | 254312022 |
+| Seda Erten | 254312008 |
+| İlkin Urcan | 244329078 |
+| Aslıhan Semiz Varlı | 254329024 |
+
+Seed, Süleyman Balsak'ın numarasının son beş hanesinden türetilir: `12022` → SEED = 14048 (`UNet_Starter.ipynb` ve bütün analiz).
 
 Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sınıf 0 = sekans 01, sınıf 1 = sekans 02.
 İki sekansta da test 000–016, doğrulama 022–037, geliştirme 043–091; 017–021 ve 038–042 tampon kareler.

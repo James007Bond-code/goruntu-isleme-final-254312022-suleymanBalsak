@@ -12,6 +12,9 @@ FIG = os.path.join(REPO, "figures")                 # veri görüntüsü içerme
 FIG_PRIVATE = os.path.join(REPO, "figures_private") # ham görüntü / maske içeren şekiller (GitHub'a GİTMEZ)
 RES = os.path.join(REPO, "results")                 # ara ve ayrıntılı CSV'ler
 
+# Grup çalışması (ders hocasının izniyle). Seed, depo sahibi Süleyman Balsak'ın numarasından türetilir.
+GRUP = [("Süleyman Balsak", "254312022"), ("Seda Erten", "254312008"), ("İlkin Urcan", "244329078"),
+        ("Aslıhan Semiz Varlı", "254329024")]
 SON_BES = "12022"
 SEED = int(SON_BES) + 2026                          # 14048
 SEQS = ("01", "02")
