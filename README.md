@@ -9,7 +9,7 @@ Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sını
 
 | Aşama | İçerik |
 |---|---|
-| A (klasik) | Vize grup çalışmasının nihai yöntemi M5: CLAHE (3.0, 8×8) → Gauss 5×5 → Otsu → Close→Open 5×5 |
+| A (klasik) | Vize grup çalışmasının nihai yöntemi M5: CLAHE (3.0, 8×8) → Gauss 5×5 → Otsu → Close→Open 5×5 ([grup deposu](https://github.com/James007Bond-code/goruntu-isleme-hucre-sayimi-grup-odevi); Süleyman Balsak, Seda Erten, İlkin Urcan, Aslıhan Semiz Varlı) |
 | B (derin öğrenme) | `UNet_Starter.ipynb`, sıfırdan eğitim, `PILOT = False`, ST maskeleriyle |
 | Ortak son işlem | Delik doldurma kapalı (doğrulamada seçildi: A'da çekirdekleri birleştiriyordu) → 150 pikselden küçük bileşenleri silme → uzaklık dönüşümü + işaretçi kontrollü watershed (min. uzaklık 16, 8-bağlılık) |
 | Kenar kuralı | Kare kenarına değen nesneler sayıma dahil, öznitelik tablosundan çıkarılır |
