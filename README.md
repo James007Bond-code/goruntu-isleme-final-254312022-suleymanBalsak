@@ -59,6 +59,7 @@ Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sını
 | `results/` | Ayrıntılı tablolar (iz örtüşmesi, delik doldurma, GLCM L/d, kontroller, bonuslar) |
 | `figures/` | Yalnızca sayısal grafikler |
 | `src/` | Kod modülleri; `src/pipeline_vize.py` vize grup çalışmasının pipeline kodudur |
+| `src/grup/`, `grup/` | Grup analizleri (üye başına modül) ve üyelerin yazılı değerlendirmeleri – bkz. [grup/README.md](grup/README.md) |
 
 ## Gizlilik
 

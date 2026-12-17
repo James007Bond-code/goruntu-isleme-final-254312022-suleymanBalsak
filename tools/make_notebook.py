@@ -35,6 +35,7 @@ Veri: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (sınıf 0 = sekans 01, sını
 | 6 | Seçim + D01–D16 (yalnızca doğrulama ölçütleri) + `config.json` |
 | 7 | **KİLİT** – `config.json` ve `predictions.csv` commit edilmeden test ölçütü hesaplanmaz |
 | 8 | Test ölçütleri, kontroller, hata galerisi, bonus B2/B3/B4, paketleme |
+| 9 | Grup analizleri (her üyenin konusu) ve dört gözlemcili görsel tahmin |
 
 **Çalıştırma:** Çalışma zamanı → Tümünü çalıştır. Bölüm 2'de U-Net ZIP'i (`UNet_final_14048.zip`) istenir.
 İlk çalıştırmada defter Bölüm 7'de durur ve `kilit_paketi.zip` indirir; bu paket commit edildikten sonra
@@ -256,6 +257,26 @@ try:
     files.download("sonuc_paketi.zip"); files.download("ozel_sekiller.zip")
 except Exception:
     print("Paketler çalışma klasöründe.")
+""")
+
+md("""
+## 9. Grup analizleri (kilit sonrası, yalnızca okuma)
+Final ders hocasının izniyle dört kişilik grup çalışmasıdır. Kilitten sonra her üye bir konunun sahibi olarak
+commit edilmiş sonuç dosyalarından ek analiz yürütür; yöntem, ayarlar ve kilitli tahminler değişmez.
+Yazılı değerlendirmeler `grup/<üye>.md`, görsel tahmin cevapları `grup/gorsel_cevaplar.csv` dosyasındadır.
+""")
+code("""
+from src.grup import calistir as GR
+gres = GR.run_all()
+for m in GR.MODULLER:
+    print(f"\\n=== {m.AD} – {m.KONU}")
+    for k, v in gres[m.UYE].items():
+        if k == "sekil":
+            for f in v: display(IPImage(f))
+        elif isinstance(v, pd.DataFrame) and len(v) <= 30:
+            display(v.round(3))
+if gres["gorsel"] is not None:
+    print("\\n=== Görsel tahmin – dört gözlemci"); display(gres["gorsel"]["ozet"][["karar", "n", "accuracy", "balanced_accuracy", "fleiss_kappa_gozlemciler"]].round(3))
 """)
 
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

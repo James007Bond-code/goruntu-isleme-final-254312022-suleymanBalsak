@@ -477,6 +477,7 @@ def visual_guess_prepare(split, n=5, seed=C.SEED):
     order = rng.permutation(len(pick))
     key = pd.DataFrame([{"kod": f"G{j + 1:02d}", "sequence": pick[k][0], "frame": pick[k][1],
                          "label": C.LABEL[pick[k][0]]} for j, k in enumerate(order)])
+    os.makedirs(CACHE, exist_ok=True)
     _csv(key, os.path.join(CACHE, "gorsel_tahmin_anahtar.csv"))     # anahtar GitHub'a gitmez
     ex = {s: int(split[(split.sequence == s) & (split.split == "train")].frame.iloc[0]) for s in C.SEQS}
     return key, ex

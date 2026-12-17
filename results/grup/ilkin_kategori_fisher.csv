@@ -1,0 +1,7 @@
+method,kategori,fisher_ort,fisher_maks,ilk10_sayisi
+A,birinci_derece,1.05969,1.61459,3
+A,doku,2.16232,3.94635,2
+A,sekil,0.128483,0.221102,5
+B,birinci_derece,0.49581,0.799798,3
+B,doku,0.685628,1.03537,1
+B,sekil,0.0184058,0.0376731,6

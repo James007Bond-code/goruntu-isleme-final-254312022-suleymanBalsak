@@ -1,0 +1,9 @@
+method,alt_kume,n,accuracy,balanced_accuracy
+A,izsiz,9,0.444444,
+A,ortak_iz,835,0.682635,0.66948
+A,yeni_iz,19,0.578947,
+B,izsiz,27,0.666667,0.375
+B,ortak_iz,726,0.596419,0.599434
+B,yeni_iz,80,0.9,0.777778
+A,hepsi,863,0.677868,0.666755
+B,hepsi,833,0.627851,0.623656
