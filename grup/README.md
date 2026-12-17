@@ -12,7 +12,12 @@ yürütmüş ve yorumlamıştır.
 | Aslıhan Semiz Varlı | 254329024 | Sınıflandırma, kare oylaması, iz örtüşmesi (B4) | `src/grup/aslihan.py` | [aslihan.md](aslihan.md) |
 
 **Görsel tahmin kontrolü:** dört üye doğrulama karelerini (G01–G10) birbirinden bağımsız ve sonuçları görmeden
-tahmin eder; cevaplar `gorsel_cevaplar.csv` dosyasındadır. `src/grup/gorsel.py` bireysel doğruluğu, gözlemciler
+tahmin eder; cevaplar `gorsel_cevaplar.csv` dosyasındadır.
+
+> **Not (Süleyman Balsak):** İlk cevaplar 0/1 etiketleri ters eşlenerek yazıldı (soldaki örnek sınıf 0 iken
+> "sağdakine benziyor" anlamında 0 yazıldı). Bu, cevaplar puanlanıp 10/10 ters çıktıktan sonra gözlemcinin
+> kendisi tarafından doğrulandı. Ham cevaplar `suleyman_ham` sütununda korunmuştur; `suleyman` sütunu eşleme
+> düzeltilmiş hâlidir. Kareler doğru iki gruba ayrılmıştır; raporda iki değer de verilir. `src/grup/gorsel.py` bireysel doğruluğu, gözlemciler
 arası uyumu (Fleiss κ), grup çoğunluğunu ve D12 ile karşılaştırmayı hesaplar.
 
 Bütün grup analizleri: `python -m src.grup.calistir` (veya `main.ipynb` Bölüm 9).
