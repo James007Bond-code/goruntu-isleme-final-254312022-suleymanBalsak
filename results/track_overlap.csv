@@ -1,0 +1,7 @@
+sequence,blok_a,blok_b,n_a,n_b,ortak_iz,oran_b
+01,train,val,27,24,24,1
+01,train,test,27,23,22,0.957
+01,val,test,24,23,22,0.957
+02,train,val,41,29,26,0.897
+02,train,test,41,32,21,0.656
+02,val,test,29,32,22,0.688

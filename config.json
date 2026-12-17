@@ -1,0 +1,258 @@
+{
+  "grup": [
+    {
+      "ad": "Süleyman Balsak",
+      "numara": "254312022"
+    },
+    {
+      "ad": "Seda Erten",
+      "numara": "254312008"
+    },
+    {
+      "ad": "İlkin Urcan",
+      "numara": "244329078"
+    },
+    {
+      "ad": "Aslıhan Semiz Varlı",
+      "numara": "254329024"
+    }
+  ],
+  "seed_kaynagi": {
+    "ad": "Süleyman Balsak",
+    "son_bes": "12022",
+    "seed": 14048
+  },
+  "veri": {
+    "set": "Fluo-N2DH-GOWT1",
+    "bloklar": {
+      "test": "000-016",
+      "dogrulama": "022-037",
+      "gelistirme": "043-091",
+      "tampon": "017-021, 038-042"
+    },
+    "sinif": {
+      "01": 0,
+      "02": 1
+    }
+  },
+  "yontem_A": {
+    "aciklama": "Vize grup nihai yöntemi M5 (nesne ayırma öncesi ikili maske)",
+    "intensity": "clahe",
+    "clahe_clip": 3.0,
+    "clahe_grid": [
+      8,
+      8
+    ],
+    "filter": "gaussian",
+    "filter_k": 5,
+    "segmentation": "otsu",
+    "morph": "close_open",
+    "morph_k": 5,
+    "separation": "watershed",
+    "ws_min_dist": 16,
+    "min_area": 150
+  },
+  "yontem_B": {
+    "aciklama": "UNet_Starter_v2, sıfırdan eğitim, PILOT=False",
+    "seed": 14048,
+    "pilot": false,
+    "best_epoch": 14,
+    "val_dice": 0.9645728120522368,
+    "lo": 0,
+    "hi": 255,
+    "patch": 256,
+    "batch": 8
+  },
+  "ortak_son_islem": {
+    "fill_holes": false,
+    "min_area": 150,
+    "ws_min_dist": 16,
+    "connectivity": 8,
+    "border_rule": "Kare kenarına değen nesneler sayıma dahil, öznitelik tablosundan çıkarılır"
+  },
+  "oznitelik": {
+    "yogunluk_araligi_lo_hi": [
+      0,
+      255
+    ],
+    "entropi_kutu": 256,
+    "glcm_L": 32,
+    "glcm_d": 1,
+    "glcm_acilar": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "D07_clahe": {
+      "clipLimit": 2.0,
+      "tileGridSize": [
+        8,
+        8
+      ]
+    },
+    "D15": "şekil 8 + çekirdek içi min-maks normalize doku 8 (L=32, d=1)"
+  },
+  "secim": {
+    "spearman_esik": 0.9,
+    "epsilon": 1e-12,
+    "ilk_k": [
+      10,
+      5,
+      3,
+      1
+    ]
+  },
+  "secim_A": {
+    "cekirdek_sirasi": [
+      "homogeneity",
+      "min",
+      "correlation",
+      "skewness",
+      "minor_axis",
+      "major_axis",
+      "axis_ratio",
+      "solidity",
+      "kurtosis",
+      "circularity",
+      "dissimilarity",
+      "energy",
+      "joint_entropy",
+      "asm",
+      "max_prob",
+      "mean",
+      "median",
+      "max",
+      "contrast",
+      "std",
+      "entropy",
+      "perimeter",
+      "area",
+      "eccentricity"
+    ],
+    "kare_sirasi_ilk10": [
+      "homogeneity__mean",
+      "median__std",
+      "max_prob__std",
+      "min__mean",
+      "correlation__mean",
+      "std__std",
+      "correlation__median",
+      "min__median",
+      "max__std",
+      "skewness__mean"
+    ],
+    "D08": [
+      "homogeneity",
+      "min",
+      "correlation",
+      "skewness",
+      "minor_axis",
+      "major_axis",
+      "axis_ratio",
+      "solidity",
+      "kurtosis",
+      "circularity"
+    ],
+    "D09": [
+      "homogeneity",
+      "min",
+      "correlation",
+      "skewness",
+      "minor_axis"
+    ],
+    "D10": [
+      "homogeneity",
+      "min",
+      "correlation"
+    ],
+    "D11": {
+      "feature": "homogeneity",
+      "threshold_z": -0.182133,
+      "high_class": 1
+    },
+    "D12_secim": "D10",
+    "D12_dogrulama_BA": {
+      "D08": 1.0,
+      "D09": 1.0,
+      "D10": 1.0
+    },
+    "D15_sabit_cekirdek": 0
+  },
+  "secim_B": {
+    "cekirdek_sirasi": [
+      "dissimilarity",
+      "skewness",
+      "kurtosis",
+      "circularity",
+      "min",
+      "minor_axis",
+      "solidity",
+      "axis_ratio",
+      "perimeter",
+      "major_axis",
+      "homogeneity",
+      "joint_entropy",
+      "std",
+      "contrast",
+      "max",
+      "mean",
+      "median",
+      "energy",
+      "correlation",
+      "entropy",
+      "max_prob",
+      "asm",
+      "area",
+      "eccentricity"
+    ],
+    "kare_sirasi_ilk10": [
+      "median__std",
+      "homogeneity__median",
+      "dissimilarity__mean",
+      "std__std",
+      "skewness__mean",
+      "max__median",
+      "area__std",
+      "kurtosis__median",
+      "asm__std",
+      "entropy__std"
+    ],
+    "D08": [
+      "dissimilarity",
+      "skewness",
+      "kurtosis",
+      "circularity",
+      "min",
+      "minor_axis",
+      "solidity",
+      "axis_ratio",
+      "perimeter",
+      "major_axis"
+    ],
+    "D09": [
+      "dissimilarity",
+      "skewness",
+      "kurtosis",
+      "circularity",
+      "min"
+    ],
+    "D10": [
+      "dissimilarity",
+      "skewness",
+      "kurtosis"
+    ],
+    "D11": {
+      "feature": "dissimilarity",
+      "threshold_z": 0.105765,
+      "high_class": 0
+    },
+    "D12_secim": "D10",
+    "D12_dogrulama_BA": {
+      "D08": 1.0,
+      "D09": 1.0,
+      "D10": 1.0
+    },
+    "D15_sabit_cekirdek": 0
+  }
+}
