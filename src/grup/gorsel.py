@@ -39,6 +39,10 @@ def analiz():
     key, _ = A.visual_guess_prepare(split)
     k = key.merge(ans[["kod"] + obs], on="kod")
     rows = [{"karar": u, **K.metrics(k.label, k[u])} for u in obs]
+    for u in obs:  # 0/1 eşlemesini ters yazdığını beyan eden gözlemcinin ham cevapları da raporlanır
+        if f"{u}_ham" in ans and ans[f"{u}_ham"].isin([0, 1]).all():
+            k = k.merge(ans[["kod", f"{u}_ham"]], on="kod")
+            rows.append({"karar": f"{u}_ham (0/1 eşlemesi ters)", **K.metrics(k.label, k[f"{u}_ham"])})
     if len(obs) >= 2:
         k["grup_cogunluk"] = (k[obs].sum(1) * 2 > len(obs)).astype(int)
         rows.append({"karar": "grup_cogunluk", **K.metrics(k.label, k.grup_cogunluk)})
