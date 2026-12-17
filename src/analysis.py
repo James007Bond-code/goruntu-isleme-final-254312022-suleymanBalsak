@@ -349,12 +349,18 @@ def boundary_error(split, lo, hi, groups=("train", "val")):
             pairs, _ = match(lbl, gt)
             for p_, r_, iou in pairs:
                 if p_ in pc and r_ in gtc:
-                    row = {"method": m, "sequence": s, "frame": i, "split": g, "iou": iou}
+                    row = {"method": m, "sequence": s, "frame": i, "split": g, "gt_id": int(r_), "iou": iou}
                     for f in ("area", "perimeter", "circularity", "mean", "contrast", "entropy"):
                         row[f"d_{f}"] = abs(pc[p_][f] - gtc[r_][f])
                         row[f"rel_{f}"] = abs(pc[p_][f] - gtc[r_][f]) / abs(gtc[r_][f]) if gtc[r_][f] else np.nan
                     rows.append(row)
     df = pd.DataFrame(rows)
+    # Ödev s.9: karşılaştırma, iki yöntemin de aynı GT çekirdeğiyle eşleştiği nesnelerde yapılır
+    key = ["sequence", "frame", "gt_id"]
+    both = df.groupby(key).method.nunique().rename("n_yontem").reset_index()
+    df = df.merge(both, on=key, how="left")
+    df["iki_yontem_ortak"] = df.n_yontem == 2
+    df = df.drop(columns="n_yontem")
     _csv(df, os.path.join(C.RES, "boundary_error.csv"))
     return df
 

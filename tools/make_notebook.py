@@ -224,7 +224,9 @@ for f in (G.seg_bars(seg_sum), G.count_timeline(seg), G.experiment_bars(met), G.
 code("""
 # Kontroller: sınır hatası (GT eşleşmeli çekirdekler), nesne hataları, hata galerisi, görsel tahmin
 be = A.boundary_error(split, lo, hi, groups=("train", "val", "test"))
-display(be.groupby("method")[[c for c in be.columns if c.startswith(("d_", "rel_")) or c == "iou"]].median().round(3))
+beo = be[be.iki_yontem_ortak]
+print(f"Sınır hatası – iki yöntemin de eşleştiği GT çekirdekleri: {beo.gt_id.groupby([beo.sequence, beo.frame]).nunique().sum()} çekirdek")
+display(beo.groupby(["method", "split"])[[c for c in be.columns if c.startswith(("d_", "rel_")) or c == "iou"]].median().round(3))
 oe, ex = A.object_errors(split, groups=("val", "test"))
 display(oe.groupby("method")[["n_gt", "eslesen", "birlesme", "bolunme", "yanlis_pozitif", "kacirma"]].sum())
 for f in (G.error_gallery(ex, A.load_lbl), G.misclassified(pred_full, A.load_lbl)):
@@ -253,9 +255,15 @@ print("B4 – test izlerinin geliştirmede görülme oranı:"); display(seen)
 display(sub[["method", "alt_kume", "n", "accuracy", "balanced_accuracy"]].round(3))
 """)
 code("""
+# Ödevin istediği ek kayıtlar: D16 oy kayıtları, D15/D16 karşılaştırması, sınıf dağılımları, NA sayıları
+from src import rapor_ek as RE
+rex = RE.run_all()
+display(rex["d15"].round(3)); display(rex["na"])
+for f in rex["sekil"]: display(IPImage(f))
+
 # Paketleme: sonuc_paketi.zip (GitHub'a ikinci commit) + ozel_sekiller.zip (yalnızca rapor; GitHub'a gitmez)
 with zipfile.ZipFile("sonuc_paketi.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    for f in ["segmentation.csv", "metrics.csv", "training.csv"] + glob.glob("results/*.csv") + glob.glob("figures/*.png"):
+    for f in ["segmentation.csv", "metrics.csv", "training.csv"] + glob.glob("results/*.csv") + glob.glob("figures/*.png") + glob.glob("results/grup/*.csv") + glob.glob("figures/grup/*.png"):
         z.write(f)
 with zipfile.ZipFile("ozel_sekiller.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in glob.glob("figures_private/*.png"):

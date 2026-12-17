@@ -1,0 +1,3 @@
+method,cekirdek,gecerli_aci_eksik,gecerli_cift_yok,NA_mean,NA_median,NA_std,NA_min,NA_max,NA_skewness,NA_kurtosis,NA_entropy,NA_area,NA_perimeter,NA_circularity,NA_eccentricity,NA_solidity,NA_major_axis,NA_minor_axis,NA_axis_ratio,NA_contrast,NA_dissimilarity,NA_homogeneity,NA_energy,NA_asm,NA_correlation,NA_joint_entropy,NA_max_prob
+A,4350,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+B,4035,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
