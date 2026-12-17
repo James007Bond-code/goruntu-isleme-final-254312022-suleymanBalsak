@@ -1,0 +1,10 @@
+# Ham veri, maskeler ve model ağırlıkları GitHub'a gönderilmez (Ödev s.10)
+data/
+unet_final/
+cache/
+figures_private/
+*.pth
+*.zip
+*.tif
+__pycache__/
+.ipynb_checkpoints/

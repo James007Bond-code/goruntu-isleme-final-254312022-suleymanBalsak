@@ -1,0 +1,57 @@
+# Görüntü İşleme Final Ödevi – Hücre Çekirdeği Segmentasyonu ve Sekans Sınıflandırması
+
+**Süleyman Balsak – 254312022** · Son beş hane `12022` → SEED = 14048
+
+Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sınıf 0 = sekans 01, sınıf 1 = sekans 02.
+İki sekansta da test 000–016, doğrulama 022–037, geliştirme 043–091; 017–021 ve 038–042 tampon kareler.
+
+## Yöntem özeti
+
+| Aşama | İçerik |
+|---|---|
+| A (klasik) | Vize grup çalışmasının nihai yöntemi M5: CLAHE (3.0, 8×8) → Gauss 5×5 → Otsu → Close→Open 5×5 |
+| B (derin öğrenme) | `UNet_Starter.ipynb`, sıfırdan eğitim, `PILOT = False`, ST maskeleriyle |
+| Ortak son işlem | Delik doldurma → 150 pikselden küçük bileşenleri silme → uzaklık dönüşümü + işaretçi kontrollü watershed (min. uzaklık 16, 8-bağlılık) |
+| Kenar kuralı | Kare kenarına değen nesneler sayıma dahil, öznitelik tablosundan çıkarılır |
+| Öznitelikler | Çekirdek başına 24: birinci derece 8, şekil 8, maske içi GLCM 8 (L = 32, d = 1, 4 açı); kare başına 72 (ortalama, std, medyan) |
+| Seçim | Geliştirme kümesinde Fisher puanı, Cohen d, Spearman \|ρ\| ≥ 0.90 tekrar azaltma |
+| Deneyler | D01–D16 (en yakın standartlaştırılmış merkez, tek eşik, kare oylaması); D07 ön işleme kontrolü |
+| Kontroller | Görsel tahmin, sınır hatası, nesne hata türleri ve hata galerisi |
+| Bonus | B2 (ortak çekirdekler), B3 (kare/arka plan öznitelikleri), B4 (iz örtüşmesi) |
+
+## Çalıştırma (Google Colab)
+
+1. `UNet_Starter.ipynb`: GPU çalışma zamanı, önce pilot, sonra `PILOT = False` ile nihai eğitim → `UNet_final_14048.zip`.
+2. `main.ipynb`: Tümünü çalıştır; Bölüm 2'de ZIP yüklenir. Veri seti otomatik indirilir.
+3. İlk çalıştırma Bölüm 7'de (kilit) durur ve `kilit_paketi.zip` üretir: `config.json` + `predictions.csv` **ilk commit**.
+4. Defter baştan tekrar çalıştırılır; dosyalar commit edilen sürümle birebir aynı üretilirse test bölümü açılır →
+   `sonuc_paketi.zip` (test ölçütleri) **ikinci commit**.
+
+| Commit | İçerik | Kimlik |
+|---|---|---|
+| 1 – kilit | `config.json`, test tahminleri dahil `predictions.csv` | _(raporda)_ |
+| 2 – test ölçütleri | `segmentation.csv`, `metrics.csv`, kontrol ve bonus tabloları | _(raporda)_ |
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `main.ipynb` | Bütün analiz (çıktısız) |
+| `UNet_Starter.ipynb` | B yönteminin eğitimi (başlangıç defteri, `SON_BES = '12022'`) |
+| `config.json` | Bütün ayarlar, seçilen öznitelikler, D11 eşiği, D12 seçimi |
+| `split.csv` | Kare envanteri: blok, boyut, tip, yoğunluk aralığı, referans dosyaları |
+| `training.csv` | U-Net epoch kayıtları |
+| `segmentation.csv` | Kare başına A/B: nesne sayısı, ST/GT Dice–IoU–kesinlik–duyarlılık, TRA sayım hatası, süre |
+| `cells.csv` | Çekirdek başına 24 öznitelik |
+| `frames.csv` | Kare başına 72 öznitelik |
+| `selection.csv` | Sınıf istatistikleri, Fisher, Cohen d, sıra, Spearman durumu |
+| `predictions.csv` | Çekirdek ve kare tahminleri (D01–D16, D07 ön işleme, B3) |
+| `metrics.csv` | Doğruluk, dengeli doğruluk, kesinlik, duyarlılık, F1, kapsam, karışıklık matrisi |
+| `results/` | Ayrıntılı tablolar (iz örtüşmesi, delik doldurma, GLCM L/d, kontroller, bonuslar) |
+| `figures/` | Yalnızca sayısal grafikler |
+| `src/` | Kod modülleri; `src/pipeline_vize.py` vize grup çalışmasının pipeline kodudur |
+
+## Gizlilik
+
+Ham görüntüler, referans maskeler, U-Net maskeleri, `best_model.pth` ve görüntü içeren şekiller (`figures_private/`)
+depoya eklenmez (`.gitignore`). `main.ipynb` çıktısız tutulur.
