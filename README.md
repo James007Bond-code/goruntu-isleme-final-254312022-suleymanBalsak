@@ -11,7 +11,7 @@ Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sını
 |---|---|
 | A (klasik) | Vize grup çalışmasının nihai yöntemi M5: CLAHE (3.0, 8×8) → Gauss 5×5 → Otsu → Close→Open 5×5 |
 | B (derin öğrenme) | `UNet_Starter.ipynb`, sıfırdan eğitim, `PILOT = False`, ST maskeleriyle |
-| Ortak son işlem | Delik doldurma → 150 pikselden küçük bileşenleri silme → uzaklık dönüşümü + işaretçi kontrollü watershed (min. uzaklık 16, 8-bağlılık) |
+| Ortak son işlem | Delik doldurma kapalı (doğrulamada seçildi: A'da çekirdekleri birleştiriyordu) → 150 pikselden küçük bileşenleri silme → uzaklık dönüşümü + işaretçi kontrollü watershed (min. uzaklık 16, 8-bağlılık) |
 | Kenar kuralı | Kare kenarına değen nesneler sayıma dahil, öznitelik tablosundan çıkarılır |
 | Öznitelikler | Çekirdek başına 24: birinci derece 8, şekil 8, maske içi GLCM 8 (L = 32, d = 1, 4 açı); kare başına 72 (ortalama, std, medyan) |
 | Seçim | Geliştirme kümesinde Fisher puanı, Cohen d, Spearman \|ρ\| ≥ 0.90 tekrar azaltma |

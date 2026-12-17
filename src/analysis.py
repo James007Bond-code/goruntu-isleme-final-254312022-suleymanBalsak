@@ -143,17 +143,24 @@ def stage2_segment(split, unet_timing=True, log=print):
 
 
 def fill_holes_comparison(split):
-    """Vize ayarı (delik doldurma yok) ile ortak son işlem (delik doldurma var) – yalnızca doğrulama."""
+    """Son işlem seçimi (yalnızca doğrulama): delik doldurma kapalı/açık; son işlem öncesi/sonrası
+    TRA işaretlerinin kapsanması ile gerçek çekirdek kaybı kontrolü."""
     rows = []
     for s, i, g, lab in frames_of(split, ("val",)):
         img = D.read_img(s, i)
-        variants = {"A_vize": S.a_vize_labels(img), "A_ortak": load_lbl("A", s, i),
-                    "B_dolgusuz": S.postprocess(S.load_b(s, i), dict(C.POST, fill_holes=False)),
-                    "B_ortak": load_lbl("B", s, i)}
-        for name, lbl in variants.items():
-            r = {"variant": name, "sequence": s, "frame": i, "n_pred": int(lbl.max())}
-            r.update(seg_reference_metrics(s, i, lbl > 0, r["n_pred"]))
-            rows.append(r)
+        tra = D.read(D.path_tra(s, i))
+        pre = {"A": S.a_binary(img), "B": S.load_b(s, i)}
+        for m in METHODS:
+            hit0, n = S.tra_coverage(pre[m], tra)
+            for fh in (False, True):
+                lbl = S.postprocess(pre[m], dict(C.POST, fill_holes=fh))
+                hit1, _ = S.tra_coverage(lbl > 0, tra)
+                r = {"method": m, "fill_holes": fh, "secilen": fh == C.POST["fill_holes"], "sequence": s, "frame": i,
+                     "n_pred": int(lbl.max()), "n_pre_bilesen": int(ndimage.label(pre[m], np.ones((3, 3)))[1]),
+                     "tra_kapsanan_once": hit0, "tra_kapsanan_sonra": hit1, "tra_n": n,
+                     "fg_once": float(pre[m].mean()), "fg_sonra": float((lbl > 0).mean())}
+                r.update(seg_reference_metrics(s, i, lbl > 0, r["n_pred"]))
+                rows.append(r)
     df = pd.DataFrame(rows)
     _csv(df, os.path.join(C.RES, "fill_holes_val.csv"))
     return df

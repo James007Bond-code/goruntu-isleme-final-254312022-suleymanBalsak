@@ -36,7 +36,9 @@ A_CONFIG_VIZE = {"intensity": "clahe", "clahe_clip": 3.0, "clahe_grid": [8, 8], 
                  "separation": "watershed", "ws_min_dist": 16, "min_area": 150}
 
 # --- Ortak son işlem (A ve B'ye aynen uygulanır) ----------------------------------------------
-POST = {"fill_holes": True, "min_area": 150, "ws_min_dist": 16, "connectivity": 8,
+# fill_holes: doğrulamada seçildi (results/fill_holes_val.csv) – A'da hücreler arası boşlukları doldurup
+# çekirdekleri birleştirdiği için kapalı (MAE A: 2.06 → 6.97; B: 1.25 → 1.13)
+POST = {"fill_holes": False, "min_area": 150, "ws_min_dist": 16, "connectivity": 8,
         "border_rule": "Kare kenarına değen nesneler sayıma dahil, öznitelik tablosundan çıkarılır"}
 
 # --- Öznitelikler -----------------------------------------------------------------------------

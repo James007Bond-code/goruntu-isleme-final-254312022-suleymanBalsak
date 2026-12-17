@@ -150,6 +150,22 @@ def overlay(s, i, load_lbl):
     return _save(fig, f"p01_overlay_{s}_{i:03d}.png", private=True)
 
 
+def pre_post(s, i, a_pre, b_pre, load_lbl, crop=None):
+    """Ham, referans ve iki yöntemin son işlem öncesi/sonrası maskeleri, aynı ölçekte (Ödev s.5)."""
+    from skimage.color import label2rgb
+    img = D.read_img(s, i).astype(float)
+    has_gt = os.path.exists(D.path_gt(s, i))
+    ref = D.read(D.path_gt(s, i) if has_gt else D.path_st(s, i))
+    sl = crop or np.s_[:, :]
+    panels = [("Ham", np.clip(img / np.percentile(img, 99.5), 0, 1)), ("GT" if has_gt else "ST", label2rgb(ref, bg_label=0)),
+              ("A öncesi", a_pre), ("A sonrası", label2rgb(load_lbl("A", s, i), bg_label=0)),
+              ("B öncesi", b_pre), ("B sonrası", label2rgb(load_lbl("B", s, i), bg_label=0))]
+    fig, ax = plt.subplots(1, 6, figsize=(16, 3.1))
+    for a, (t, im) in zip(ax, panels):
+        a.imshow(im[sl], cmap="gray", interpolation="nearest"); a.set_title(f"{s}/t{i:03d} – {t}", fontsize=8); a.axis("off")
+    return _save(fig, f"p00_oncesi_sonrasi_{s}_{i:03d}{'_kesit' if crop else ''}.png", private=True)
+
+
 def error_gallery(ex, load_lbl, n=4):
     from skimage.segmentation import find_boundaries
     kinds = [k for k in ("birlesme", "bolunme", "yanlis_pozitif", "kacirma") if k in set(ex.kind)]

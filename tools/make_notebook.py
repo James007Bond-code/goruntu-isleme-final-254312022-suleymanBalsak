@@ -116,7 +116,7 @@ display(training.tail(3)); display(IPImage(G.unet_curves(training)))
 md("""
 ## 3. Segmentasyon: A ve B, ortak son işlem
 **A** = vize grup nihai yöntemi (M5: CLAHE 3.0/8×8 → Gauss 5 → Otsu → Close→Open 5×5), nesne ayırma öncesi ikili maske.
-**B** = U-Net ikili maskesi. İkisine aynı son işlem: delik doldurma → 150 pikselden küçük bileşenleri silme →
+**B** = U-Net ikili maskesi. İkisine aynı son işlem: (delik doldurma doğrulamada seçilir) → 150 pikselden küçük bileşenleri silme →
 uzaklık dönüşümü + işaretçi kontrollü watershed (min. uzaklık 16, 8-bağlılık). Kare kenarına değen nesneler
 sayıma girer, öznitelik tablosundan çıkarılır. Test kareleri için bu bölümde yalnızca tahmin üretilir.
 """)
@@ -126,10 +126,14 @@ print("U-Net süre ölçümü:", tinfo)
 nt = seg_raw[seg_raw.split != "test"]
 display(A.S.summarize(nt, ["method", "split"]).round(3))
 fh = A.fill_holes_comparison(split)
-print("Delik doldurma karşılaştırması (yalnızca doğrulama):")
-display(fh.groupby("variant").agg(MAE=("count_err", lambda e: e.abs().mean()), bias=("count_err", "mean"),
-                                  gt_dice=("gt_dice", "mean"), st_dice=("st_dice", "mean")).round(4))
-display(IPImage(G.overlay("01", 25, A.load_lbl))); display(IPImage(G.overlay("02", 25, A.load_lbl)))
+print("Son işlem seçimi (yalnızca doğrulama) – delik doldurma kapalı/açık; TRA kapsamı = son işlemde gerçek çekirdek kaybı kontrolü:")
+display(fh.groupby(["method", "fill_holes"]).agg(MAE=("count_err", lambda e: e.abs().mean()), bias=("count_err", "mean"),
+        gt_dice=("gt_dice", "mean"), st_dice=("st_dice", "mean"), tra_once=("tra_kapsanan_once", "sum"),
+        tra_sonra=("tra_kapsanan_sonra", "sum"), tra_n=("tra_n", "sum"), secilen=("secilen", "first")).round(4))
+for s_ in C.SEQS:
+    i_ = 25
+    display(IPImage(G.pre_post(s_, i_, A.S.a_binary(D.read_img(s_, i_)), A.S.load_b(s_, i_), A.load_lbl)))
+    display(IPImage(G.pre_post(s_, i_, A.S.a_binary(D.read_img(s_, i_)), A.S.load_b(s_, i_), A.load_lbl, crop=np.s_[256:640, 256:640])))
 """)
 
 md("""

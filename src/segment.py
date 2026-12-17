@@ -74,6 +74,13 @@ def run_b_post(binary, post=C.POST):
 
 
 # ------------------------------------------------------------------ ölçütler
+def tra_coverage(mask, tra):
+    """TRA işaretlerinden kaçının ön planla örtüştüğü (son işlemde gerçek çekirdek kaybı kontrolü)."""
+    ids = [int(v) for v in np.unique(tra) if v > 0]
+    hit = sum(bool(np.any(mask[tra == t])) for t in ids)
+    return hit, len(ids)
+
+
 def border_ids(lbl):
     e = np.concatenate([lbl[0], lbl[-1], lbl[:, 0], lbl[:, -1]])
     return set(int(v) for v in np.unique(e) if v > 0)
