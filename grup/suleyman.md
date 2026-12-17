@@ -16,7 +16,10 @@ Bu analiz kilitten sonra yapılmıştır (kilit commit'i `bc2895c`); yöntemi, a
 3. B'nin süre avantajı nereden geliyor: çıkarım mı, son işlem mi?
 
 ## Gözlem ve yorum
-_(üye tarafından doldurulacak – her soru için 2–4 cümle)_
+1. **Eşleştirilmiş karşılaştırma.** Aynı 34 test karesinde B'nin sayım hatası daha küçük (MAE 2.24, A'da 2.85). B 17 karede daha iyi, A 8 karede. Ancak Wilcoxon testi testte sınırda kalıyor (p = 0.097). Doğrulamada fark anlamlı (p = 0.033). 34 karelik testte sayım üstünlüğünü kesin söylemek için örnek az; asıl güçlü fark piksel düzeyinde: ST Dice B'de 0.96, A'da 0.70.
+2. **Blok ve sekans farkı.** Fark en çok sekans 02'de büyüyor (test MAE A 4.65, B 3.35). Sekans 01'de iki yöntem neredeyse eşit. B'nin geliştirme blokta MAE 0.76 olması U-Net'in bu kareleri eğitimde görmesinden kaynaklanıyor. Bu, test başarısı olarak raporlanamaz; doğrulama ve test değerleri birbirine yakın (1.25 / 2.24) olduğu için ciddi bir aşırı uyum işareti yok. B'nin sekans 02 test karelerinde sayımı sürekli fazla (yanlılık +3.35); sebebi bölünen çekirdekler.
+3. **Süre.** B kare başına 274 ms, A 456 ms. U-Net çıkarımı GPU'da yalnızca 45 ms; sürenin büyük kısmı iki yöntemde de ortak son işlem, yani tam karede uzaklık dönüşümü ve watershed. A daha yavaş, çünkü maskesi parçalı ve watershed'e çok sayıda küçük bileşen giriyor.
 
 ## Önerilen çözüm / gelecek çalışma
-_(üye tarafından doldurulacak – test sonucuyla yöntem değiştirilemeyeceği için öneri olarak raporlanır)_
+- Ortak son işlem süreyi belirlediği için watershed yalnızca büyük (birleşmiş olma ihtimali yüksek) bileşenlere uygulanabilir. Bu, ms/kare değerini yarıya indirebilir.
+- B'nin sekans 02'deki fazla sayımı için watershed işaretçi mesafesi (16 px) büyük çekirdeklere göre ölçeklenebilir, örneğin bileşen alanına bağlı bir minimum uzaklık kullanılabilir. Bu ayar test sonucuna göre değiştirilemeyeceği için bir sonraki çalışmada doğrulama bloğunda seçilmelidir.

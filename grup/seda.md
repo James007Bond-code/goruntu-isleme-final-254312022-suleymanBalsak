@@ -16,7 +16,11 @@ Bu analiz kilitten sonra yapılmıştır (kilit commit'i `bc2895c`); yöntemi, a
 3. Sınır hatası şekil ve doku özniteliklerini ne kadar bozuyor; bu, sınıflandırmayı nasıl etkiler?
 
 ## Gözlem ve yorum
-_(üye tarafından doldurulacak – her soru için 2–4 cümle)_
+1. **A'nın en sık hatası iki türlü ve sekansa bağlı.** Sekans 01'de baskın hata kaçırma: GT çekirdeklerinin %56'sı. Hata galerisindeki kaçırılan çekirdeklerin ortak özelliği soluk olmaları; Otsu eşiği parlak çekirdeklere göre belirlendiği için arka plana yakın yoğunluktaki çekirdekler maskeye girmiyor. Sekans 02'de baskın hata bölünme (%66): bu çekirdeklerde koyu çekirdekçik var. Eşikleme çekirdekçiği delik olarak bırakıyor, uzaklık dönüşümünde birden çok tepe oluşuyor ve watershed çekirdeği ikiye bölüyor. B'de kaçırma hiç yok; bölünme yalnızca sekans 02'de görülüyor (%21).
+2. **Son işlem gerçek çekirdek kaybettiriyor mu?** B'de neredeyse hiç (%0–0.2). A'da sekans 02'de TRA işaretlerinin %14'ü son işlemde kayboluyor: bölünen parçalar 150 piksel alan eşiğinin altına düşüp siliniyor. Delik doldurma çekirdekçik deliklerini kapatıp bölünmeyi azaltırdı. Ancak A'nın maskesinde komşu çekirdekler arasındaki kapalı boşlukları da doldurarak çekirdekleri birleştirdi; doğrulamada MAE 2.06'dan 6.97'ye çıktı. Bu yüzden iki yöntem için ortak ayar olarak kapatıldı.
+3. **Sınır hatası.** GT ile eşleşen çekirdeklerde A'nın alan hatası %18–21, dairesellik hatası %25–40. B'de bu değerler %3–6. Doku ve parlaklık öznitelikleri sınır hatasından daha az etkileniyor (A'da ortalama yoğunluk %5–9, kontrast %4–7). Bu, şekil özniteliklerinin A'da güvenilmez olduğunu gösteriyor; nitekim şekil grubu sınıflandırmada en zayıf grup.
 
 ## Önerilen çözüm / gelecek çalışma
-_(üye tarafından doldurulacak – test sonucuyla yöntem değiştirilemeyeceği için öneri olarak raporlanır)_
+- Kaçırma için: global Otsu yerine yerel/uyarlamalı eşik ya da iki seviyeli eşik (parlak ve soluk çekirdek için). Bireysel vize çalışmasında uyarlamalı eşik doğrulamada daha düşük hata vermişti.
+- Bölünme için: delik doldurmayı yalnızca tek bir bileşenin içindeki küçük deliklere uygulamak, yani alanı belirli bir eşikten küçük ve tamamen tek nesne tarafından çevrilen delikler. Böylece çekirdekçik kapanır, çekirdekler arası boşluk kapanmaz.
+- Bu öneriler test sonucundan sonra ortaya çıktığı için yöntem değiştirilmedi; gelecek çalışmada doğrulama bloğunda denenmelidir.
