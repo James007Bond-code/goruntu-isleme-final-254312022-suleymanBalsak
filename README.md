@@ -41,6 +41,31 @@ Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sını
 | 1 – kilit | `config.json`, test tahminleri dahil `predictions.csv` | _(raporda)_ |
 | 2 – test ölçütleri | `segmentation.csv`, `metrics.csv`, kontrol ve bonus tabloları | _(raporda)_ |
 
+## Kurulum, sürümler ve donanım
+
+| Öğe | Değer |
+|---|---|
+| Ortam | Google Colab (Python 3), GPU çalışma zamanı (CUDA) |
+| Kurulum | Colab'da ek kurulum gerekmez; yerelde `pip install -r requirements.txt` |
+| PyTorch | 2.14.1+cu130 (U-Net eğitimi ve çıkarım süresi, `unet_final/config.json`) |
+| Diğer | NumPy, pandas, SciPy, OpenCV, scikit-image, Matplotlib (`requirements.txt`) |
+| Veri | `https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip` (`main.ipynb` otomatik indirir) |
+| Seed | 14048 = 12022 + 2026 (Süleyman Balsak'ın numarasının son beş hanesi) |
+| U-Net eğitimi | 19 epoch (erken durdurma), seçilen epoch 14, 394,7 s, doğrulama ST Dice 0,9646 |
+
+## Çalıştırma sırası (ödev s.14)
+
+| Sıra | İşlem | Çıktı |
+|---|---|---|
+| 01 | `UNet_Starter.ipynb`: pilot, sonra `PILOT = False` | `UNet_final_14048.zip` (özel) |
+| 02 | `main.ipynb` Bölüm 1–2: envanter, zaman blokları, iz kesişimi, U-Net ZIP | `split.csv`, `results/track_overlap.csv`, `training.csv` |
+| 03 | Bölüm 3: A ve B maskeleri, ortak son işlem, nesne kimlikleri | önce/sonra şekilleri, `results/fill_holes_val.csv` |
+| 04 | Bölüm 4–6: öznitelikler, görsel tahmin, seçim, D01–D16 | `cells.csv`, `frames.csv`, `selection.csv` |
+| 05 | Bölüm 7: kilit | `config.json` + `predictions.csv` → commit `bc2895c` |
+| 06 | Bölüm 8–9: test ölçütleri, kontroller, bonuslar, grup analizleri | `segmentation.csv`, `metrics.csv` → commit `93f9643` |
+
+Rapor (`Rapor.pdf`) görüntü kesitleri içerdiği için depoda değildir; özel teslimle verilir.
+
 ## Dosyalar
 
 | Dosya | İçerik |
