@@ -38,8 +38,8 @@ Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sını
 
 | Commit | İçerik | Kimlik |
 |---|---|---|
-| 1 – kilit | `config.json`, test tahminleri dahil `predictions.csv` | _(raporda)_ |
-| 2 – test ölçütleri | `segmentation.csv`, `metrics.csv`, kontrol ve bonus tabloları | _(raporda)_ |
+| 1 – kilit | `config.json`, test tahminleri dahil `predictions.csv` | `bc2895c` |
+| 2 – test ölçütleri | `segmentation.csv`, `metrics.csv`, kontrol ve bonus tabloları | `93f9643` |
 
 ## Kurulum, sürümler ve donanım
 
