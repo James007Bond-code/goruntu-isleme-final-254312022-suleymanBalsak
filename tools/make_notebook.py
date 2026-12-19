@@ -263,7 +263,7 @@ for f in rex["sekil"]: display(IPImage(f))
 
 # Paketleme: sonuc_paketi.zip (GitHub'a ikinci commit) + ozel_sekiller.zip (yalnızca rapor; GitHub'a gitmez)
 with zipfile.ZipFile("sonuc_paketi.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    for f in ["segmentation.csv", "metrics.csv", "training.csv"] + glob.glob("results/*.csv") + glob.glob("figures/*.png") + glob.glob("results/grup/*.csv") + glob.glob("figures/grup/*.png"):
+    for f in ["segmentation.csv", "metrics.csv", "training.csv", "predictions_etiketli.csv"] + glob.glob("results/*.csv") + glob.glob("figures/*.png") + glob.glob("results/grup/*.csv") + glob.glob("figures/grup/*.png"):
         z.write(f)
 with zipfile.ZipFile("ozel_sekiller.zip", "w", zipfile.ZIP_DEFLATED) as z:
     for f in glob.glob("figures_private/*.png"):

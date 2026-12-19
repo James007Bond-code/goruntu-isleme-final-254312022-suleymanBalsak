@@ -327,6 +327,11 @@ def stage5_test(split, seg_raw, pred_full):
     seg_all = S.summarize(seg.assign(ms=seg.ms), ["method", "split"]).assign(sequence="hepsi")
     seg_sum = pd.concat([seg_sum, seg_all], ignore_index=True)
     _csv(seg_sum, os.path.join(C.RES, "segmentation_summary.csv"))
+    # Ödev s.12: predictions.csv'de gerçek sınıf da istenir. Kilit dosyası test etiketini içermez (bilerek);
+    # aynı tahminlerin gerçek sınıflı kopyası kilitten sonra yazılır.
+    lab = pd.read_csv(C.p("predictions.csv"), dtype={"sequence": str})
+    lab.insert(lab.columns.get_loc("y_pred"), "y_true", lab.sequence.map(C.LABEL))
+    _csv(lab, C.p("predictions_etiketli.csv"))
     met = K.score(pred_full)
     met.insert(0, "kind", "siniflandirma")
     _csv(met, C.p("metrics.csv"))

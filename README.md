@@ -79,7 +79,8 @@ Rapor (`Rapor.pdf`) görüntü kesitleri içerdiği için depoda değildir; öze
 | `cells.csv` | Çekirdek başına 24 öznitelik |
 | `frames.csv` | Kare başına 72 öznitelik |
 | `selection.csv` | Sınıf istatistikleri, Fisher, Cohen d, sıra, Spearman durumu |
-| `predictions.csv` | Çekirdek ve kare tahminleri (D01–D16, D07 ön işleme, B3) |
+| `predictions.csv` | Çekirdek ve kare tahminleri (D01–D16, D07 ön işleme, B3) – kilit dosyası, test etiketi içermez |
+| `predictions_etiketli.csv` | Aynı tahminler + gerçek sınıf (kilitten sonra eklendi) |
 | `metrics.csv` | Doğruluk, dengeli doğruluk, kesinlik, duyarlılık, F1, kapsam, karışıklık matrisi |
 | `results/` | Ayrıntılı tablolar (iz örtüşmesi, delik doldurma, GLCM L/d, kontroller, bonuslar) |
 | `figures/` | Yalnızca sayısal grafikler |
