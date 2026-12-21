@@ -66,6 +66,10 @@ Veri seti: Cell Tracking Challenge **Fluo-N2DH-GOWT1** (eğitim arşivi). Sını
 
 Rapor (`Rapor.pdf`) görüntü kesitleri içerdiği için depoda değildir; özel teslimle verilir.
 
+**Seçilen U-Net ağırlıkları:** `model/best_model.pth` (PyTorch `state_dict`, epoch 14, 7 820 487 bayt).
+SHA-256: `e6813663d85c37655ad8b7518c8c494391aee36e5785ee9225d9d3c2ed20f500`. Maskeleri içeren `UNet_final_14048.zip`
+depoya konmamıştır; ağırlıklar ham görüntü veya maske içermez.
+
 ## Dosyalar
 
 | Dosya | İçerik |
@@ -84,6 +88,7 @@ Rapor (`Rapor.pdf`) görüntü kesitleri içerdiği için depoda değildir; öze
 | `metrics.csv` | Doğruluk, dengeli doğruluk, kesinlik, duyarlılık, F1, kapsam, karışıklık matrisi |
 | `results/` | Ayrıntılı tablolar (iz örtüşmesi, delik doldurma, GLCM L/d, kontroller, bonuslar) |
 | `figures/` | Yalnızca sayısal grafikler |
+| `model/best_model.pth` | Seçilen U-Net ağırlıkları (epoch 14) |
 | `src/` | Kod modülleri; `src/pipeline_vize.py` vize grup çalışmasının pipeline kodudur |
 | `src/grup/`, `grup/` | Grup analizleri (üye başına modül) ve üyelerin yazılı değerlendirmeleri – bkz. [grup/README.md](grup/README.md) |
 

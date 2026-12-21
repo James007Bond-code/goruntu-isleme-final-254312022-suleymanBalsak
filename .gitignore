@@ -4,6 +4,7 @@ unet_final/
 cache/
 figures_private/
 *.pth
+!model/best_model.pth
 *.zip
 *.tif
 __pycache__/
